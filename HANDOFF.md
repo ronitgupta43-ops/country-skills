@@ -1,5 +1,13 @@
 # Handoff  (updated 2026-11-24)
 
+## Graphify (standard in every project, to cut token usage)
+- At the start of every session, use the Graphify knowledge graph before reading files. Query it with `/graphify` or the graphify MCP tools (`query_graph`, `get_neighbors`, `shortest_path`) and open only the files it points to.
+- If `graphify-out/` is missing, build it:
+  - Mac (Claude Code): `uv tool install graphifyy && graphify install` once, then run `/graphify .` in this repo
+  - Claude app: run `graphify .` here, then add the MCP server `uvx --from "graphifyy[mcp]" graphify-mcp`
+  - Cloud session: `pip install graphifyy`, then `graphify .`
+- Rebuild the graph after big changes. `graphify-out/` is generated, so keep it out of git.
+
 ## What this repo is
 Free, MIT-licensed AI skills for tax, money, jobs, creators and crypto in India, Canada and the US. 28 skills in 9 plugins. Works in Claude Code, the Claude app, Codex, Gemini, Cursor and Copilot. Goal: GitHub stars and an application to Claude for Open Source.
 
